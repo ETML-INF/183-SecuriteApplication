@@ -63,7 +63,7 @@ export default defineConfig({
     nav: [
       { text: 'Accueil', link: '/' },
       { text: 'Thématiques', link: '/thematiques/00-parcours' },
-      { text: 'Exercices', link: '/exercices/ListeDesQuestions' },
+      { text: 'Exercices', link: '/exercices/00-liste' },
       { text: 'Slides', items: slides },
     ],
 
@@ -74,7 +74,12 @@ export default defineConfig({
       },
       {
         text: 'Exercices',
-        items: mdFiles('exercices').map(f => ({ text: title(f), link: '/' + f.replace(/\.md$/, '') })),
+        // Liste (avec liens vers tous les exercices) + indices ; le reste est atteint depuis la liste
+        items: ['00-liste', 'indices'].map(n => ({ text: title(`exercices/${n}.md`), link: `/exercices/${n}` })),
+      },
+      {
+        text: 'Évaluation',
+        items: [{ text: title('exercices/ListeDesQuestions.md'), link: '/exercices/ListeDesQuestions' }],
       },
       {
         text: 'Slides',
