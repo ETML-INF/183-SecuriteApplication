@@ -26,11 +26,14 @@ mdc: true
 <v-clicks>
 
 - **Comprendre**, par des exemples réels, les failles potentielles d'une application web
+- **Observer** ce qui s'est passé : quelle entrée, quel traitement, quel résultat inattendu
+- **Reconnaître** l'injection SQL déjà rencontrée (thématique 02) et **préparer** le XSS (thématique 06) : vous attaquez d'abord, nous corrigeons ensuite
 
 </v-clicks>
 
 <!--
 Faire reformuler aux élèves la définition de cet objectif.
+Démarche : exemple d'abord, théorie ensuite. Les élèves vont vivre l'attaque, la théorie et les corrections viennent dans les thématiques suivantes.
 -->
 
 ---
@@ -40,7 +43,8 @@ Faire reformuler aux élèves la définition de cet objectif.
 1. **L'outil** - Juice Shop, challenges et niveaux
 2. **Rappel HTTP** - requête, réponse, HTML vs JavaScript
 3. **5 challenges** - Score Board, DOM XSS, Confidential Document, Error Handling, Login Admin
-4. **Pour aller plus loin** - challenges suivants et contre-mesures
+4. **Debrief** - qu'avons-nous vraiment fait ? Lien avec les thématiques suivantes
+5. **Pour aller plus loin** - challenges suivants et contre-mesures
 
 <div class="mt-6 p-3 bg-yellow-600 rounded text-yellow-200">
 
@@ -218,6 +222,8 @@ Dans la barre de recherche :
 <iframe src="javascript:alert(`xss`)">
 ```
 
+**Observez :** ce que vous saisissez est-il traité comme du *texte* ou comme du *code* ?
+
 </details>
 
 </v-click>
@@ -329,12 +335,55 @@ Pour cibler l'admin, trouver son adresse puis :
 admin@juice-sh.op'--
 ```
 
+**Observez :** ce que vous avez tapé a-t-il été traité comme une *donnée* ou comme une partie de la *requête SQL* ?
+
 </details>
 
 </v-click>
 
 <!--
 Injection SQL : la condition devient toujours vraie, le reste de la requête est mis en commentaire.
+-->
+
+---
+
+layout: section
+---
+
+# Partie 3
+## Debrief
+
+---
+
+# Qu'avez-vous vraiment fait ?
+
+<div class="text-sm">
+
+| Challenge | Ce qui s'est passé | Cause | Thématique |
+|---|---|---|---|
+| Score Board | Page cachée trouvée dans le code client | Tout ce qui est envoyé au navigateur est visible | Top 10 |
+| DOM XSS | Votre saisie a été **exécutée** par le navigateur | Entrée affichée sans encodage | **06 - XSS** |
+| Confidential Document | Accès à un fichier non prévu | Répertoire exposé, accès non contrôlé | Top 10 (A01) |
+| Error Handling | L'erreur révèle la technologie | Messages d'erreur trop bavards | Top 10 (A02) |
+| Login Admin | Votre saisie a **modifié la requête SQL** | Requête construite par concaténation | Déjà vu en **02 - Authentification** |
+
+</div>
+
+<v-click>
+
+<div class="mt-4 p-3 bg-blue-700 rounded text-blue-300">
+
+Point commun de DOM XSS et Login Admin : une **donnée** saisie par l'utilisateur est prise pour du **code**.
+
+Login Admin : **la même faille** que celle exploitée en thématique 02. Ici, vous la retrouvez dans une application que vous n'avez pas écrite.
+
+</div>
+
+</v-click>
+
+<!--
+Poser la question avant d'afficher la ligne « Cause » : « Pourquoi ça a marché ? ». Laisser les élèves formuler, puis confirmer.
+Le but est de transformer l'expérience pratique en intuition avant la théorie des thématiques suivantes.
 -->
 
 ---
@@ -371,6 +420,8 @@ class: text-center
 <v-click every=1>
 
 Il est temps d'aller maintenant vers le **code source** pour identifier le code impliqué...
+
+Prochaine étape pour le XSS (thématique 06) : **pourquoi** ça marche, et **comment** s'en protéger (encodage de sortie, CSP, ...)
 
 <div class="pt-12 mb-4">
   <span class="px-4 py-2 rounded bg-blue-500 text-white text-xl">
