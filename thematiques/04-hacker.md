@@ -1,6 +1,9 @@
 # White Hacker ?
 Quoi de mieux pour s’entraîner que de se mettre dans la peau d’un hacker face à une application, supposée mal sécurisée...
 
+## Révision
+[Kahoot sur l'authentification](https://create.kahoot.it/share/securite-web-mots-de-passe-cookies-et-vulnerabilites/532f5b68-446d-4290-ae97-43e503318bf6)
+
 ## Juice shop
 
 1. [Intro Juiceshop (slides)](../slides/04-juiceshop/){target="_blank"} ([version PowerPoint](../supports/04-Juiceshop.pptx))
