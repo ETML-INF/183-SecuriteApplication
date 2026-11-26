@@ -12,6 +12,8 @@ S = scripting
 
 # Pratique
 - [Recherche et livre d'or](../exercices/xss/e-183-ALL-XSS.docx)
+- [Ressources docker : XSS réfléchi (recherche)](../exercices/xss/docker-xss-http-payload.zip)
+- [Ressources docker : XSS stocké (livre d'or)](../exercices/xss/docker-xss-stored.zip)
 
 **Durée** : 60 min. **Rendu** : répondre directement dans `e-183-ALL-XSS.docx`. Deux environnements Docker : `docker-xss-http-payload.zip` et `docker-xss-stored.zip`.
 1. **Questions** : définir l'échappement de caractères et son but, puis donner 6 caractères courants à échapper avec leur forme échappée.
